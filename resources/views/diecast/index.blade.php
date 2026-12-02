@@ -3,38 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Jual Beli Hot Wheels - DiecastHub</title>
+    <title>Katalog Hot Wheels - DnT STORE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #dc2626;
-            --primary-hover: #b91c1c;
-            --primary-light: #fef2f2;
-            --primary-border: #fecaca;
-            --dark: #0f172a;
-            --dark-card: #1e293b;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --bg: #f8fafc;
+            --primary: #d21f2b;
+            --primary-hover: #a4161a;
+            --primary-light: #fdf5f5;
+            --primary-border: #f3d3d5;
+            --dark: #14171c;
+            --dark-card: #1e242d;
+            --text-main: #14171c;
+            --text-muted: #5b6472;
+            --border: #e4e1db;
+            --control-line: #7b7f87;
+            --bg: #faf9f7;
             --card-bg: #ffffff;
-            --success: #16a34a;
-            --success-light: #dcfce7;
-            --warning: #d97706;
-            --warning-light: #fef3c7;
-            --info: #2563eb;
-            --info-light: #dbeafe;
-            --purple: #7c3aed;
-            --purple-light: #ede9fe;
+            --success: #166534;
+            --success-light: #f0fdf4;
+            --warning: #b45309;
+            --warning-light: #fffaeb;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         }
 
         body {
@@ -45,6 +42,33 @@
             flex-direction: column;
         }
 
+        a[href],
+        button,
+        label,
+        select {
+            cursor: pointer;
+        }
+
+        input {
+            cursor: text;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--primary-hover);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
         /* Navbar */
         .navbar {
             background: #ffffff;
@@ -53,10 +77,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
             position: sticky;
             top: 0;
             z-index: 40;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
         .brand {
@@ -68,22 +93,23 @@
         }
 
         .brand-logo {
-            background: linear-gradient(135deg, #ef4444, #f59e0b);
-            color: white;
+            background: var(--primary);
+            color: #ffffff;
             width: 42px;
             height: 42px;
-            border-radius: 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
         }
 
         .brand-text h1 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
             color: var(--dark);
         }
 
@@ -93,17 +119,16 @@
 
         .brand-text small {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 500;
         }
 
         .nav-links {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.35rem;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .nav-link {
@@ -111,9 +136,8 @@
             color: var(--text-muted);
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.5rem 0.9rem;
-            border-radius: 8px;
-            transition: all 0.2s;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
         }
 
         .nav-link:hover, .nav-link.active {
@@ -141,7 +165,7 @@
         }
 
         .header-title h2 {
-            font-size: 1.95rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--dark);
             margin-bottom: 0.35rem;
@@ -154,44 +178,33 @@
         .header-title p {
             color: var(--text-muted);
             font-size: 0.95rem;
+            max-width: 70ch;
         }
 
         /* Stats Grid */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
             margin-bottom: 2rem;
         }
 
         .stat-card {
             background: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            padding: 1.1rem 1.25rem;
             border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.04);
         }
 
         .stat-info p {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            font-weight: 600;
             color: var(--text-muted);
             margin-bottom: 0.35rem;
         }
 
         .stat-info h3 {
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--dark);
             line-height: 1;
@@ -205,43 +218,26 @@
             font-weight: 500;
         }
 
-        .stat-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .icon-red { background: #fee2e2; color: #dc2626; }
-        .icon-blue { background: #dbeafe; color: #2563eb; }
-        .icon-amber { background: #fef3c7; color: #d97706; }
-        .icon-purple { background: #ede9fe; color: #7c3aed; }
-
         /* Visualization Box */
         .vis-card {
             background: #ffffff;
-            border-radius: 16px;
+            border-radius: 10px;
             border: 1px solid var(--border);
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            padding: 1.25rem;
+            margin-bottom: 1.75rem;
         }
 
         .vis-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             margin-bottom: 1.25rem;
-            cursor: pointer;
-            user-select: none;
         }
 
         .vis-header h3 {
             font-size: 1.05rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--dark);
             display: flex;
             align-items: center;
@@ -249,22 +245,20 @@
         }
 
         .vis-toggle-btn {
-            background: #f1f5f9;
-            border: none;
-            padding: 0.4rem 0.8rem;
-            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid var(--control-line);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-muted);
-            cursor: pointer;
             display: flex;
             align-items: center;
             gap: 0.35rem;
-            transition: all 0.2s;
         }
 
         .vis-toggle-btn:hover {
-            background: #e2e8f0;
+            border-color: var(--text-muted);
             color: var(--dark);
         }
 
@@ -285,10 +279,8 @@
         .vis-subtitle {
             font-size: 0.85rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
             color: var(--text-muted);
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
         }
 
         .cat-bar-item {
@@ -298,47 +290,45 @@
         .cat-bar-labels {
             display: flex;
             justify-content: space-between;
+            gap: 1rem;
             font-size: 0.85rem;
             font-weight: 600;
             margin-bottom: 0.35rem;
         }
 
         .cat-progress-bg {
-            height: 10px;
-            background: #f1f5f9;
-            border-radius: 999px;
+            height: 8px;
+            background: #f1ede6;
+            border-radius: 4px;
             overflow: hidden;
             display: flex;
         }
 
         .cat-progress-fill {
             height: 100%;
-            border-radius: 999px;
+            border-radius: 4px;
             width: 0;
             transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .color-0 { background: #ef4444; }
-        .color-1 { background: #3b82f6; }
-        .color-2 { background: #10b981; }
-        .color-3 { background: #f59e0b; }
-        .color-4 { background: #8b5cf6; }
+        .color-0, .color-1, .color-2, .color-3, .color-4 { background: var(--primary); }
 
         .scale-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: 0.5rem;
             margin-top: 0.5rem;
         }
 
         .scale-pill-item {
-            background: #f8fafc;
+            background: var(--bg);
             border: 1px solid var(--border);
-            padding: 0.5rem 0.85rem;
-            border-radius: 10px;
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.75rem;
             flex: 1;
             min-width: 110px;
         }
@@ -352,24 +342,24 @@
 
         .scale-pill-item span:last-child {
             font-size: 0.75rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-muted);
-            background: #e2e8f0;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
+            background: #f1ede6;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            white-space: nowrap;
         }
 
         /* Filter & Controls Toolbar */
         .toolbar {
             background: #ffffff;
-            border-radius: 16px;
+            border-radius: 10px;
             border: 1px solid var(--border);
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1.75rem;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            gap: 1rem;
         }
 
         .toolbar-top {
@@ -388,19 +378,19 @@
 
         .search-wrapper input {
             width: 100%;
-            padding: 0.7rem 1rem 0.7rem 2.6rem;
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
+            min-height: 44px;
+            padding: 0.65rem 1rem 0.65rem 2.6rem;
+            border: 1px solid var(--control-line);
+            border-radius: 8px;
             font-size: 0.925rem;
-            outline: none;
-            background: #f8fafc;
-            transition: all 0.2s;
+            background: var(--bg);
+            color: var(--text-main);
         }
 
         .search-wrapper input:focus {
             background: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+            box-shadow: 0 0 0 3px rgba(210, 31, 43, 0.1);
         }
 
         .search-wrapper svg {
@@ -416,31 +406,30 @@
         .view-switchers {
             display: flex;
             align-items: center;
-            background: #f1f5f9;
-            padding: 4px;
-            border-radius: 10px;
-            gap: 4px;
+            background: #f1ede6;
+            padding: 3px;
+            border-radius: 8px;
+            gap: 3px;
         }
 
         .view-btn {
             background: transparent;
             border: none;
-            padding: 0.5rem 0.85rem;
-            border-radius: 7px;
+            min-height: 38px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
             font-size: 0.85rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-muted);
-            cursor: pointer;
             display: flex;
             align-items: center;
             gap: 0.4rem;
-            transition: all 0.2s;
         }
 
         .view-btn.active {
             background: #ffffff;
             color: var(--dark);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid var(--control-line);
         }
 
         .toolbar-filters {
@@ -451,16 +440,14 @@
         }
 
         .filter-select {
-            padding: 0.55rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            min-height: 40px;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid var(--control-line);
+            border-radius: 8px;
             font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-main);
             background: #ffffff;
-            outline: none;
-            cursor: pointer;
-            transition: border-color 0.2s;
         }
 
         .filter-select:focus {
@@ -480,16 +467,15 @@
         }
 
         .cat-pill {
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            border: 1px solid var(--border);
+            min-height: 38px;
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            border: 1px solid var(--control-line);
             background: #ffffff;
             color: var(--text-muted);
             font-size: 0.825rem;
-            font-weight: 700;
+            font-weight: 600;
             white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s;
         }
 
         .cat-pill:hover {
@@ -501,7 +487,6 @@
             background: var(--dark);
             border-color: var(--dark);
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
         }
 
         .results-summary {
@@ -511,6 +496,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
             margin-bottom: 1.25rem;
         }
 
@@ -525,19 +512,16 @@
         .diecast-card {
             background: #ffffff;
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 10px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s;
             position: relative;
         }
 
         .diecast-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
-            border-color: #cbd5e1;
+            border-color: var(--text-muted);
+            box-shadow: 0 8px 20px rgba(20, 23, 28, 0.06);
         }
 
         /* Hot Wheels Picture Showcase */
@@ -545,7 +529,7 @@
             position: relative;
             width: 100%;
             height: 200px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: var(--dark);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -557,11 +541,6 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            transition: transform 0.4s ease;
-        }
-
-        .diecast-card:hover .card-car-img {
-            transform: scale(1.06);
         }
 
         .card-badge-scale {
@@ -569,15 +548,12 @@
             top: 0.75rem;
             left: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(4px);
+            background: rgba(20, 23, 28, 0.85);
             color: #ffffff;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
             font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
             z-index: 2;
         }
 
@@ -597,9 +573,7 @@
 
         .card-category {
             font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 600;
             color: var(--primary);
             margin-bottom: 0.35rem;
         }
@@ -623,23 +597,23 @@
             display: flex;
             align-items: baseline;
             justify-content: space-between;
+            gap: 0.5rem;
             margin-bottom: 0.75rem;
-            background: #fef2f2;
-            padding: 0.5rem 0.75rem;
-            border-radius: 8px;
-            border: 1px solid #fee2e2;
+            background: var(--primary-light);
+            padding: 0.45rem 0.7rem;
+            border-radius: 6px;
+            border: 1px solid var(--primary-border);
         }
 
         .card-price-label {
             font-size: 0.75rem;
-            font-weight: 700;
-            color: #991b1b;
-            text-transform: uppercase;
+            font-weight: 600;
+            color: #7f1d1d;
         }
 
         .card-price-value {
-            font-size: 1.1rem;
-            font-weight: 800;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--primary);
             font-family: 'JetBrains Mono', monospace;
         }
@@ -647,30 +621,30 @@
         .stock-progress-container {
             margin-top: auto;
             padding-top: 0.75rem;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid var(--border);
         }
 
         .stock-progress-header {
             display: flex;
             justify-content: space-between;
+            gap: 0.5rem;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-muted);
             margin-bottom: 0.4rem;
         }
 
         .stock-bar-bg {
-            height: 7px;
-            background: #f1f5f9;
-            border-radius: 999px;
+            height: 6px;
+            background: #f1ede6;
+            border-radius: 4px;
             overflow: hidden;
         }
 
         .stock-bar-fill {
             height: 100%;
-            border-radius: 999px;
+            border-radius: 4px;
             width: 0;
-            transition: width 0.4s ease;
         }
 
         .stock-bar-high { background: #16a34a; }
@@ -678,43 +652,39 @@
         .stock-bar-low { background: #ef4444; }
 
         .card-footer {
-            padding: 0.9rem 1.25rem;
-            background: #fafbfc;
-            border-top: 1px solid #f1f5f9;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
             display: flex;
             gap: 0.5rem;
         }
 
         .btn-buy {
             flex: 1;
-            background: linear-gradient(135deg, #ef4444, #dc2626);
+            background: var(--primary);
             border: none;
             color: #ffffff;
-            padding: 0.65rem 1rem;
-            border-radius: 10px;
+            padding: 0.55rem 0.9rem;
+            min-height: 40px;
+            border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.4rem;
-            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
         }
 
         .btn-buy:hover {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            transform: translateY(-1px);
+            background: var(--primary-hover);
         }
 
         /* TABLE VIEW */
         .table-card {
             background: #ffffff;
-            border-radius: 16px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
             margin-bottom: 2rem;
         }
 
@@ -730,18 +700,19 @@
         }
 
         th {
-            background: #f8fafc;
+            background: var(--bg);
             color: var(--text-muted);
-            font-size: 0.775rem;
-            font-weight: 800;
+            font-size: 0.75rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 1rem 1.25rem;
+            letter-spacing: 0.03em;
+            padding: 0.75rem 1rem;
             border-bottom: 1px solid var(--border);
+            white-space: nowrap;
         }
 
         td {
-            padding: 1rem 1.25rem;
+            padding: 0.75rem 1rem;
             border-bottom: 1px solid var(--border);
             font-size: 0.9rem;
             vertical-align: middle;
@@ -752,7 +723,7 @@
         }
 
         tr:hover td {
-            background-color: #fafbfc;
+            background-color: var(--bg);
         }
 
         .table-model-info {
@@ -764,9 +735,9 @@
         .table-thumb-wrapper {
             width: 52px;
             height: 40px;
-            border-radius: 8px;
+            border-radius: 6px;
             overflow: hidden;
-            background: #0f172a;
+            background: var(--dark);
             flex-shrink: 0;
             border: 1px solid var(--border);
         }
@@ -787,43 +758,39 @@
         .badge {
             display: inline-flex;
             align-items: center;
-            padding: 0.35rem 0.75rem;
-            border-radius: 9999px;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
             font-size: 0.75rem;
-            font-weight: 700;
-            line-height: 1;
+            font-weight: 600;
+            line-height: 1.2;
             white-space: nowrap;
+            border: 1px solid transparent;
         }
 
         .badge-cat {
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #cbd5e1;
+            background: var(--bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
         }
 
-        .badge-ready { background: var(--success-light); color: var(--success); }
-        .badge-warn { background: var(--warning-light); color: var(--warning); }
-        .badge-out { background: #fee2e2; color: #dc2626; }
+        .badge-ready { background: var(--success-light); color: var(--success); border-color: #bbf7d0; }
+        .badge-warn { background: var(--warning-light); color: var(--warning); border-color: #fde68a; }
+        .badge-out { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
 
         /* Empty State */
         .empty-state {
-            padding: 4.5rem 2rem;
+            padding: 3.5rem 2rem;
             text-align: center;
             background: #ffffff;
-            border-radius: 18px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             margin-bottom: 2rem;
         }
 
-        .empty-icon {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-        }
-
         .empty-state h4 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: var(--dark);
-            font-weight: 800;
+            font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
@@ -838,12 +805,11 @@
             background: var(--dark);
             color: #ffffff;
             border: none;
-            padding: 0.6rem 1.4rem;
-            border-radius: 10px;
+            min-height: 40px;
+            padding: 0.55rem 1.25rem;
+            border-radius: 6px;
             font-size: 0.875rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
+            font-weight: 600;
         }
 
         .btn-reset-filter:hover {
@@ -857,15 +823,14 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(5px);
+            background: rgba(20, 23, 28, 0.7);
             z-index: 100;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 1.5rem;
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s ease;
         }
 
         .modal-overlay.open {
@@ -875,28 +840,23 @@
 
         .modal-card {
             background: #ffffff;
-            border-radius: 24px;
+            border-radius: 12px;
             max-width: 680px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 24px 48px rgba(20, 23, 28, 0.18);
             display: flex;
             flex-direction: column;
-            transform: scale(0.95);
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .modal-overlay.open .modal-card {
-            transform: scale(1);
         }
 
         .modal-header {
-            padding: 1.25rem 1.75rem;
+            padding: 1rem 1.5rem;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             position: sticky;
             top: 0;
             background: #ffffff;
@@ -906,23 +866,12 @@
         .modal-header-info {
             display: flex;
             align-items: center;
-            gap: 1rem;
-        }
-
-        .modal-header-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #fee2e2, #fecaca);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
+            gap: 0.75rem;
         }
 
         .modal-header-info h3 {
-            font-size: 1.2rem;
-            font-weight: 800;
+            font-size: 1.15rem;
+            font-weight: 700;
             color: var(--dark);
             line-height: 1.25;
         }
@@ -930,32 +879,31 @@
         .modal-header-info p {
             font-size: 0.85rem;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .modal-close-btn {
-            background: #f1f5f9;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+            background: var(--bg);
+            border: 1px solid var(--control-line);
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.1rem;
             font-weight: 700;
             color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.2s;
         }
 
         .modal-close-btn:hover {
-            background: #fee2e2;
-            color: #ef4444;
+            border-color: var(--text-muted);
+            color: var(--dark);
         }
 
         .modal-body {
-            padding: 1.75rem;
+            padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
@@ -965,11 +913,10 @@
         .modal-image-container {
             width: 100%;
             height: 280px;
-            background: #0f172a;
-            border-radius: 16px;
+            background: var(--dark);
+            border-radius: 8px;
             overflow: hidden;
             position: relative;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
 
         .modal-image-preview {
@@ -980,24 +927,25 @@
         }
 
         .modal-price-box {
-            background: linear-gradient(135deg, #fef2f2, #fff1f2);
-            border: 1.5px solid #fecaca;
-            border-radius: 16px;
-            padding: 1.25rem 1.5rem;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .modal-price-box span {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #991b1b;
-            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #7f1d1d;
         }
 
         .modal-price-box h2 {
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--primary);
             font-family: 'JetBrains Mono', monospace;
@@ -1006,7 +954,7 @@
         .modal-spec-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
         @media (max-width: 540px) {
@@ -1016,90 +964,85 @@
         }
 
         .spec-box {
-            background: #f8fafc;
+            background: var(--bg);
             border: 1px solid var(--border);
-            padding: 1rem;
-            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
         }
 
         .spec-box span {
             display: block;
             font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 600;
             color: var(--text-muted);
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.2rem;
         }
 
         .spec-box strong {
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--dark);
         }
 
         .guarantee-box {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 12px;
-            padding: 1rem 1.25rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
             font-size: 0.85rem;
-            color: #166534;
-            line-height: 1.5;
+            color: var(--text-main);
+            line-height: 1.55;
         }
 
         .guarantee-box strong {
             display: block;
-            margin-bottom: 0.25rem;
-            font-weight: 800;
+            margin-bottom: 0.2rem;
+            font-weight: 700;
         }
 
         .modal-footer {
-            padding: 1.25rem 1.75rem;
-            background: #f8fafc;
+            padding: 1rem 1.5rem;
+            background: var(--bg);
             border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             position: sticky;
             bottom: 0;
-            border-radius: 0 0 24px 24px;
-            gap: 1rem;
+            border-radius: 0 0 12px 12px;
         }
 
         .btn-wa-order {
-            background: #25D366;
+            background: #0b7a3e;
             color: #ffffff;
             text-decoration: none;
-            padding: 0.7rem 1.4rem;
-            border-radius: 10px;
+            min-height: 40px;
+            padding: 0.55rem 1.1rem;
+            border-radius: 6px;
             font-size: 0.9rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            transition: all 0.2s;
-            box-shadow: 0 2px 6px rgba(37, 211, 102, 0.3);
         }
 
         .btn-wa-order:hover {
-            background: #1eb956;
-            transform: translateY(-1px);
+            background: #0a6734;
         }
 
         .btn-modal-close {
-            background: #f1f5f9;
+            background: #ffffff;
             color: var(--dark);
-            border: 1px solid var(--border);
-            padding: 0.7rem 1.25rem;
-            border-radius: 10px;
+            border: 1px solid var(--control-line);
+            min-height: 40px;
+            padding: 0.55rem 1.1rem;
+            border-radius: 6px;
             font-size: 0.875rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
+            font-weight: 600;
         }
 
         .btn-modal-close:hover {
-            background: #e2e8f0;
+            border-color: var(--text-muted);
         }
 
         /* Footer */
@@ -1116,8 +1059,21 @@
         @media (max-width: 768px) {
             .navbar {
                 flex-direction: column;
+                align-items: stretch;
                 gap: 0.75rem;
                 padding: 1rem;
+                position: static;
+            }
+            .nav-links {
+                gap: 0.35rem;
+            }
+            .nav-link,
+            .btn-login-nav,
+            .btn-logout,
+            .btn-create-nav {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
             }
             .header-section {
                 flex-direction: column;
@@ -1130,108 +1086,119 @@
                 flex-direction: column;
                 align-items: stretch;
             }
+            .filter-select,
+            .view-btn,
+            .cat-pill,
+            .vis-toggle-btn,
+            .btn-buy,
+            .btn-edit,
+            .btn-delete,
+            .btn-edit-sm,
+            .btn-delete-sm {
+                min-height: 44px;
+            }
+            .modal-close-btn {
+                width: 44px;
+                height: 44px;
+            }
             .modal-footer {
                 flex-direction: column;
                 align-items: stretch;
             }
-            .btn-wa-order {
+            .btn-wa-order,
+            .btn-modal-close {
                 justify-content: center;
+                min-height: 44px;
             }
         }
 
         /* Action buttons for CRUD */
         .btn-create-nav {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
+            background: var(--primary);
             color: #ffffff !important;
             font-size: 0.85rem;
             font-weight: 700;
-            padding: 0.45rem 0.95rem;
-            border-radius: 8px;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
-            transition: all 0.2s;
         }
 
         .btn-create-nav:hover {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            transform: translateY(-1px);
+            background: var(--primary-hover);
         }
 
         .btn-primary-action {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
+            background: var(--primary);
             color: #ffffff;
             font-size: 0.9rem;
-            font-weight: 800;
-            padding: 0.65rem 1.25rem;
-            border-radius: 10px;
+            font-weight: 700;
+            padding: 0.55rem 1.1rem;
+            border-radius: 6px;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
-            transition: all 0.2s;
         }
 
         .btn-primary-action:hover {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            transform: translateY(-1px);
+            background: var(--primary-hover);
             color: #ffffff;
         }
 
         .btn-secondary-action {
             background: #ffffff;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--control-line);
             color: var(--dark);
             font-size: 0.9rem;
-            font-weight: 700;
-            padding: 0.6rem 1.15rem;
-            border-radius: 10px;
+            font-weight: 600;
+            padding: 0.55rem 1rem;
+            border-radius: 6px;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            transition: all 0.2s;
         }
 
         .btn-secondary-action:hover {
-            border-color: #94a3b8;
-            background: #f8fafc;
+            border-color: var(--text-muted);
+            background: var(--bg);
         }
 
         /* Alert Notifications */
         .alert {
-            padding: 1rem 1.25rem;
-            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         .alert-success {
-            background: #dcfce7;
+            background: var(--success-light);
             border: 1px solid #bbf7d0;
-            color: #166534;
+            color: var(--success);
         }
 
         .alert-error {
-            background: #fee2e2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            color: var(--primary-hover);
         }
 
         .alert-close {
             background: none;
             border: none;
-            font-size: 1.3rem;
-            cursor: pointer;
+            font-size: 1.25rem;
             color: inherit;
             line-height: 1;
+            padding: 0 0.25rem;
         }
 
         /* Card CRUD Action Buttons */
@@ -1243,8 +1210,8 @@
         }
 
         .btn-edit {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            background: var(--bg);
+            border: 1px solid var(--control-line);
             color: var(--dark);
             padding: 0.55rem 0.75rem;
             border-radius: 8px;
@@ -1262,9 +1229,9 @@
         }
 
         .btn-delete {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #dc2626;
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            color: var(--primary);
             padding: 0.55rem 0.75rem;
             border-radius: 8px;
             font-size: 0.85rem;
@@ -1281,7 +1248,7 @@
         .btn-edit-sm {
             padding: 0.35rem 0.6rem;
             border-radius: 6px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--control-line);
             background: #ffffff;
             color: var(--dark);
             font-size: 0.8rem;
@@ -1300,9 +1267,9 @@
         .btn-delete-sm {
             padding: 0.35rem 0.6rem;
             border-radius: 6px;
-            border: 1px solid #fecaca;
-            background: #fef2f2;
-            color: #dc2626;
+            border: 1px solid var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
@@ -1384,38 +1351,35 @@
 
     <!-- Navbar -->
     <header class="navbar">
-        <a href="{{ url('/') }}" class="brand">
-            <div class="brand-logo">🔥</div>
+        <a href="{{ url('/') }}" class="brand" aria-label="DnT STORE, beranda">
+            <div class="brand-logo" aria-hidden="true">DnT</div>
             <div class="brand-text">
                 <h1>DnT <span>STORE</span></h1>
-                <small>DiecastHub • Jual Beli Hot Wheels</small>
+                <small>Jual beli Hot Wheels</small>
             </div>
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Navigasi utama">
             <a href="{{ url('/') }}" class="nav-link">Beranda</a>
-            <a href="{{ route('diecast.index') }}" class="nav-link active">Katalog Hot Wheels</a>
+            <a href="{{ route('diecast.index') }}" class="nav-link active" aria-current="page">Katalog Hot Wheels</a>
 
             @if (auth()->check() && auth()->user()->isAdmin())
                 <a href="{{ route('kategori.index') }}" class="nav-link">Kategori</a>
-                <a href="{{ route('diecast.create') }}" class="btn-create-nav">+ Tambah Diecast</a>
+                <a href="{{ route('diecast.create') }}" class="btn-create-nav">Tambah diecast</a>
             @endif
 
             @auth
                 @if (auth()->user()->isAdmin())
-                    <span class="badge-role-admin">👑 Admin: {{ auth()->user()->name }}</span>
+                    <span class="badge-role-admin">Admin: {{ auth()->user()->name }}</span>
                 @else
-                    <span class="badge-role-user">👤 {{ auth()->user()->name }}</span>
+                    <span class="badge-role-user">{{ auth()->user()->name }}</span>
                 @endif
 
                 <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                     @csrf
-                    <button type="submit" class="btn-logout" title="Keluar dari akun">Keluar</button>
+                    <button type="submit" class="btn-logout">Keluar</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="btn-login-nav">
-                    <span>🔐</span>
-                    <span>Masuk / Login</span>
-                </a>
+                <a href="{{ route('login') }}" class="btn-login-nav">Masuk</a>
             @endauth
         </nav>
     </header>
@@ -1424,45 +1388,32 @@
     <main class="container">
         
         @if (session('success'))
-            <div class="alert alert-success">
-                <span>✅ {{ session('success') }}</span>
-                <button type="button" class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+            <div class="alert alert-success" role="status">
+                <span>{{ session('success') }}</span>
+                <button type="button" class="alert-close" aria-label="Tutup notifikasi" onclick="this.parentElement.remove()">&times;</button>
             </div>
         @endif
 
         @if (session('error'))
-            <div class="alert alert-error">
-                <span>⚠️ {{ session('error') }}</span>
-                <button type="button" class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+            <div class="alert alert-error" role="alert">
+                <span>{{ session('error') }}</span>
+                <button type="button" class="alert-close" aria-label="Tutup notifikasi" onclick="this.parentElement.remove()">&times;</button>
             </div>
         @endif
 
         <!-- Header Section -->
         <div class="header-section">
             <div class="header-title">
-                <h2>
-                    <span>🔥</span>
-                    <span>Katalog Jual Beli Hot Wheels Original</span>
-                </h2>
-                <p>Pusat jual beli miniatur mobil Hot Wheels original: foto asli studio, seri Mainline, JDM, Muscle Car, Car Culture, hingga Super Treasure Hunt.</p>
+                <h2>Katalog Hot Wheels</h2>
+                <p>Koleksi Hot Wheels original: Mainline, JDM, Muscle Car, Car Culture, sampai Super Treasure Hunt. Stok dan harga mengikuti data toko.</p>
             </div>
             @if (auth()->check() && auth()->user()->isAdmin())
                 <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
-                    <a href="{{ route('kategori.index') }}" class="btn-secondary-action">
-                        <span>🏷️</span>
-                        <span>Kelola Kategori</span>
-                    </a>
-                    <a href="{{ route('diecast.create') }}" class="btn-primary-action">
-                        <span>➕</span>
-                        <span>Tambah Diecast</span>
-                    </a>
+                    <a href="{{ route('kategori.index') }}" class="btn-secondary-action">Kelola kategori</a>
+                    <a href="{{ route('diecast.create') }}" class="btn-primary-action">Tambah diecast</a>
                 </div>
             @else
-                <div style="display: flex; gap: 0.6rem; align-items: center;">
-                    <span style="font-size: 0.85rem; color: #166534; background: #dcfce7; padding: 0.4rem 0.85rem; border-radius: 20px; font-weight: 700; border: 1px solid #bbf7d0;">
-                        ✓ Mode Pembeli / Kolektor
-                    </span>
-                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Mode pembeli</p>
             @endif
         </div>
 
@@ -1472,49 +1423,42 @@
                 <div class="stat-info">
                     <p>Model Hot Wheels</p>
                     <h3>{{ $totalDiecast }}</h3>
-                    <small>Koleksi Siap Pilih</small>
+                    <small>Model di katalog</small>
                 </div>
-                <div class="stat-icon icon-red">🏎️</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-info">
-                    <p>Stok Unit Siap Kirim</p>
+                    <p>Stok Unit</p>
                     <h3>{{ $totalStok }}</h3>
-                    <small>Unit Ready di Etalase</small>
+                    <small>Unit siap kirim</small>
                 </div>
-                <div class="stat-icon icon-blue">📦</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-info">
                     <p>Seri / Kategori</p>
                     <h3>{{ $totalKategori }}</h3>
-                    <small>Varian Tema Hot Wheels</small>
+                    <small>Seri terdaftar</small>
                 </div>
-                <div class="stat-icon icon-purple">🏷️</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-info">
                     <p>Unit Terbooking</p>
                     <h3>{{ $totalDipinjam }}</h3>
-                    <small>Dalam Proses Transaksi</small>
+                    <small>Dalam proses transaksi</small>
                 </div>
-                <div class="stat-icon icon-amber">🤝</div>
             </div>
         </div>
 
         <!-- Visualisasi Seri & Kategori (Collection Insights) -->
         <div class="vis-card">
-            <div class="vis-header" onclick="toggleVisualization()">
-                <h3>
-                    <span>📊</span>
-                    <span>Analisis Ketersediaan Seri Hot Wheels</span>
-                </h3>
-                <button class="vis-toggle-btn" id="visToggleBtn" type="button">
+            <div class="vis-header">
+                <h3>Sebaran stok per seri</h3>
+                <button class="vis-toggle-btn" id="visToggleBtn" type="button" aria-expanded="true" aria-controls="visContent" onclick="toggleVisualization()">
                     <span id="visToggleText">Sembunyikan</span>
-                    <span id="visToggleIcon">▲</span>
+                    <span id="visToggleIcon" aria-hidden="true">▲</span>
                 </button>
             </div>
 
@@ -1559,19 +1503,19 @@
                         @endforeach
                     </div>
 
-                    <h4 class="vis-subtitle" style="margin-top: 1.5rem;">Kesiapan Pengiriman Barang</h4>
-                    <div style="background: #f8fafc; border: 1px solid var(--border); padding: 0.85rem 1rem; border-radius: 12px; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
+                    <h4 class="vis-subtitle" style="margin-top: 1.5rem;">Kesiapan pengiriman</h4>
+                    <div style="background: var(--bg); border: 1px solid var(--border); padding: 0.85rem 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
                         <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--success); font-weight: 700;">🟢 Stok Banyak (>3 unit):</span>
-                            <strong>{{ $diecastList->where('stok', '>', 3)->count() }} Model</strong>
+                            <span style="color: var(--success); font-weight: 700;">Stok banyak (lebih dari 3 unit)</span>
+                            <strong>{{ $diecastList->where('stok', '>', 3)->count() }} model</strong>
                         </div>
                         <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--warning); font-weight: 700;">🟡 Stok Menipis (1-3 unit):</span>
-                            <strong>{{ $diecastList->whereBetween('stok', [1, 3])->count() }} Model</strong>
+                            <span style="color: var(--warning); font-weight: 700;">Stok menipis (1-3 unit)</span>
+                            <strong>{{ $diecastList->whereBetween('stok', [1, 3])->count() }} model</strong>
                         </div>
                         <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--primary); font-weight: 700;">🔴 Sold Out (0 unit):</span>
-                            <strong>{{ $diecastList->where('stok', 0)->count() }} Model</strong>
+                            <span style="color: var(--primary); font-weight: 700;">Habis (0 unit)</span>
+                            <strong>{{ $diecastList->where('stok', 0)->count() }} model</strong>
                         </div>
                     </div>
                 </div>
@@ -1585,19 +1529,13 @@
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
-                    <input type="text" id="searchInput" placeholder="Cari nama Hot Wheels, skala, atau seri mobil..." oninput="applyFilters()">
+                    <input type="text" id="searchInput" placeholder="Cari nama Hot Wheels, skala, atau seri mobil..." aria-label="Cari diecast" oninput="applyFilters()">
                 </div>
 
                 <!-- View Switchers (Grid Card vs Table) -->
                 <div class="view-switchers">
-                    <button class="view-btn active" id="btnViewCard" onclick="switchView('card')" title="Tampilan Grid Kartu">
-                        <span>🗂️</span>
-                        <span>Grid Belanja</span>
-                    </button>
-                    <button class="view-btn" id="btnViewTable" onclick="switchView('table')" title="Tampilan Tabel Rinci">
-                        <span>📋</span>
-                        <span>Tabel Rinci</span>
-                    </button>
+                    <button class="view-btn active" id="btnViewCard" type="button" aria-pressed="true" onclick="switchView('card')">Grid</button>
+                    <button class="view-btn" id="btnViewTable" type="button" aria-pressed="false" onclick="switchView('table')">Tabel</button>
                 </div>
             </div>
 
@@ -1630,16 +1568,16 @@
                 </select>
 
                 <!-- Reset Filter Button -->
-                <button class="filter-select" onclick="resetAllFilters()" style="color: var(--primary); font-weight: 700;">
-                    ↺ Reset Filter
+                <button type="button" class="filter-select" onclick="resetAllFilters()" style="color: var(--primary); font-weight: 700;">
+                    Reset filter
                 </button>
             </div>
 
             <!-- Category Pills Bar -->
             <div class="cat-pills-row">
-                <button class="cat-pill active" onclick="selectCategoryPill('', this)">Semua Seri ({{ $totalDiecast }})</button>
+                <button type="button" class="cat-pill active" onclick="selectCategoryPill('', this)">Semua seri ({{ $totalDiecast }})</button>
                 @foreach ($kategoriList as $kat)
-                    <button class="cat-pill" onclick="selectCategoryPill('{{ $kat->nama }}', this)">
+                    <button type="button" class="cat-pill" onclick="selectCategoryPill('{{ $kat->nama }}', this)">
                         {{ $kat->nama }} ({{ $kat->diecasts_count }})
                     </button>
                 @endforeach
@@ -1648,7 +1586,7 @@
 
         <!-- Results Counter -->
         <div class="results-summary">
-            <span>Menampilkan <strong id="visibleCount">{{ $totalDiecast }}</strong> dari <strong>{{ $totalDiecast }}</strong> unit Hot Wheels</span>
+            <span>Menampilkan <strong id="visibleCount">{{ $totalDiecast }}</strong> dari <strong>{{ $totalDiecast }}</strong> model Hot Wheels</span>
             <span id="activeFilterBadge" style="color: var(--primary); font-size: 0.8rem; display: none;">Filter aktif diterapkan</span>
         </div>
 
@@ -1723,26 +1661,16 @@
                     <div class="card-footer">
                         @if (auth()->check() && auth()->user()->isAdmin())
                             <div class="card-actions-wrapper">
-                                <button class="btn-buy" style="flex: 1;" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">
-                                    <span>🛒</span>
-                                    <span>Detail</span>
-                                </button>
-                                <a href="{{ route('diecast.edit', $item) }}" class="btn-edit" title="Edit Diecast">
-                                    <span>✏️</span>
-                                </a>
+                                <button class="btn-buy" style="flex: 1;" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">Detail</button>
+                                <a href="{{ route('diecast.edit', $item) }}" class="btn-edit">Edit</a>
                                 <form action="{{ route('diecast.destroy', $item) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Hapus diecast {{ addslashes($item->nama_diecast) }}?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-delete" title="Hapus Diecast">
-                                        <span>🗑️</span>
-                                    </button>
+                                    <button type="submit" class="btn-delete">Hapus</button>
                                 </form>
                             </div>
                         @else
-                            <button class="btn-buy" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">
-                                <span>🛒</span>
-                                <span>Beli / Detail Unit</span>
-                            </button>
+                            <button class="btn-buy" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">Beli / Detail unit</button>
                         @endif
                     </div>
                 </div>
@@ -1761,7 +1689,6 @@
                             <th>Skala</th>
                             <th>Harga Jual</th>
                             <th>Stok Ready</th>
-                            <th>Kondisi Card</th>
                             @if (auth()->check() && auth()->user()->isAdmin())
                                 <th style="text-align: right; min-width: 140px;">Aksi Admin</th>
                             @else
@@ -1815,32 +1742,19 @@
                                     <span class="badge badge-out">Habis</span>
                                 @endif
                             </td>
-                            <td>
-                                <span style="color: #166534; font-weight: 700; font-size: 0.8rem; background: #dcfce7; padding: 0.2rem 0.5rem; border-radius: 6px;">
-                                    Mint On Card
-                                </span>
-                            </td>
                             <td style="text-align: right;">
                                 @if (auth()->check() && auth()->user()->isAdmin())
                                     <div style="display: flex; gap: 0.35rem; justify-content: flex-end; align-items: center;">
-                                        <button class="btn-buy" style="padding: 0.35rem 0.65rem; font-size: 0.78rem;" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">
-                                            Beli
-                                        </button>
-                                        <a href="{{ route('diecast.edit', $item) }}" class="btn-edit-sm" title="Edit Diecast">
-                                            ✏️
-                                        </a>
+                                        <button class="btn-buy" style="padding: 0.35rem 0.65rem; font-size: 0.78rem;" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">Beli</button>
+                                        <a href="{{ route('diecast.edit', $item) }}" class="btn-edit-sm">Edit</a>
                                         <form action="{{ route('diecast.destroy', $item) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Hapus diecast {{ addslashes($item->nama_diecast) }}?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-delete-sm" title="Hapus Diecast">
-                                                🗑️
-                                            </button>
+                                            <button type="submit" class="btn-delete-sm">Hapus</button>
                                         </form>
                                     </div>
                                 @else
-                                    <button class="btn-buy" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">
-                                        Beli
-                                    </button>
+                                    <button class="btn-buy" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;" type="button" data-id="{{ $item->id }}" onclick="openDetailFromBtn(this)">Beli</button>
                                 @endif
                             </td>
                         </tr>
@@ -1852,26 +1766,24 @@
 
         <!-- 3. EMPTY STATE JIKA PENCARIAN/FILTER KOSONG -->
         <div class="empty-state" id="emptyStateBox" style="display: none;">
-            <div class="empty-icon">🔥</div>
-            <h4>Hot Wheels Tidak Ditemukan</h4>
+            <h4>Hot Wheels tidak ditemukan</h4>
             <p>Tidak ada seri Hot Wheels yang cocok dengan kata kunci atau kriteria filter yang Anda pilih.</p>
-            <button class="btn-reset-filter" onclick="resetAllFilters()">Reset Semua Filter</button>
+            <button type="button" class="btn-reset-filter" onclick="resetAllFilters()">Reset semua filter</button>
         </div>
 
     </main>
 
     <!-- MODAL DETAIL & PEMBELIAN HOT WHEELS -->
-    <div class="modal-overlay" id="detailModalOverlay" onclick="handleBackdropClick(event)">
+    <div class="modal-overlay" id="detailModalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalDiecastName" onclick="handleBackdropClick(event)">
         <div class="modal-card">
             <div class="modal-header">
                 <div class="modal-header-info">
-                    <div class="modal-header-icon" id="modalCarIcon">🔥</div>
                     <div>
                         <h3 id="modalDiecastName">Nama Hot Wheels</h3>
-                        <p id="modalCategoryScale">Seri • Skala</p>
+                        <p id="modalCategoryScale">Seri dan skala</p>
                     </div>
                 </div>
-                <button class="modal-close-btn" type="button" onclick="closeDetailModal()">&times;</button>
+                <button class="modal-close-btn" type="button" aria-label="Tutup detail" onclick="closeDetailModal()">&times;</button>
             </div>
 
             <div class="modal-body">
@@ -1883,13 +1795,8 @@
                 <!-- Price Banner -->
                 <div class="modal-price-box">
                     <div>
-                        <span>Harga Beli Satuan</span>
+                        <span>Harga satuan</span>
                         <h2 id="modalPriceDisplay">Rp 0</h2>
-                    </div>
-                    <div style="text-align: right;">
-                        <span style="display: block; font-size: 0.75rem; color: #166534; background: #dcfce7; padding: 0.25rem 0.6rem; border-radius: 6px; font-weight: 700;">
-                            ✓ 100% Original Mattel
-                        </span>
                     </div>
                 </div>
 
@@ -1908,48 +1815,39 @@
                         <strong id="modalSpecScale" style="font-family: 'JetBrains Mono', monospace;">-</strong>
                     </div>
                     <div class="spec-box">
-                        <span>Stok Ready Kirim</span>
-                        <strong id="modalSpecStock">0 Unit</strong>
+                        <span>Stok ready kirim</span>
+                        <strong id="modalSpecStock">0 unit</strong>
                     </div>
                     <div class="spec-box">
-                        <span>Kondisi Card / Blister</span>
-                        <strong style="color: #166534;">Mint On Card (MOC 95-99%)</strong>
-                    </div>
-                    <div class="spec-box">
-                        <span>Packing Proteksi</span>
-                        <strong style="color: #2563eb;">Dus Tebal + Bubble Wrap</strong>
+                        <span>Packing pengiriman</span>
+                        <strong>Dus tebal dan bubble wrap</strong>
                     </div>
                 </div>
 
-                <!-- Jaminan Pembelian -->
                 <div class="guarantee-box">
-                    <strong>🛡️ Jaminan DiecastHub:</strong>
-                    Setiap pembelian Hot Wheels di DiecastHub dijamin 100% produk original Mattel dengan card dan blister aman. Pengiriman dilapisi kardus protektor tebal dan bubble wrap tanpa biaya tambahan.
+                    <strong>Packing pengiriman</strong>
+                    Setiap unit dikirim dengan dus tebal dan bubble wrap. Hubungi toko lewat WhatsApp untuk memastikan kondisi card dan blister sebelum membeli.
                 </div>
             </div>
 
             <div class="modal-footer">
                 <button class="btn-modal-close" type="button" onclick="closeDetailModal()">Tutup</button>
-                <a href="#" id="modalWaBtn" target="_blank" class="btn-wa-order">
-                    <span>💬</span>
-                    <span>Beli Sekarang via WhatsApp</span>
-                </a>
+                <a href="https://wa.me/6281234567890" id="modalWaBtn" target="_blank" rel="noopener" class="btn-wa-order">Beli via WhatsApp</a>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; {{ date('Y') }} <strong>DiecastHub</strong>. Pusat Jual Beli Hot Wheels Original & Komunitas Kolektor Indonesia.</p>
+        <p>&copy; {{ date('Y') }} DnT STORE. Jual beli Hot Wheels original.</p>
     </footer>
 
-    <!-- JSON DATA STORE EMBEDDED SAFELY AS SCRIPT DATA -->
     <script type="application/json" id="diecastDataJson">{!! json_encode($diecastJsonData) !!}</script>
 
-    <!-- JAVASCRIPT LOGIC (100% Linter Friendly) -->
     <script>
         const diecastData = JSON.parse(document.getElementById("diecastDataJson").textContent || "{}");
         let selectedCategory = "";
+        let lastFocusedElement = null;
 
         // Set Progress Bars on Page Load
         document.addEventListener("DOMContentLoaded", function() {
@@ -1968,34 +1866,27 @@
             const btnCard = document.getElementById("btnViewCard");
             const btnTable = document.getElementById("btnViewTable");
 
-            if (mode === "card") {
-                cardView.style.display = "grid";
-                tableView.style.display = "none";
-                btnCard.classList.add("active");
-                btnTable.classList.remove("active");
-            } else {
-                cardView.style.display = "none";
-                tableView.style.display = "block";
-                btnCard.classList.remove("active");
-                btnTable.classList.add("active");
-            }
+            const isCard = mode === "card";
+            cardView.style.display = isCard ? "grid" : "none";
+            tableView.style.display = isCard ? "none" : "block";
+            btnCard.classList.toggle("active", isCard);
+            btnTable.classList.toggle("active", !isCard);
+            btnCard.setAttribute("aria-pressed", String(isCard));
+            btnTable.setAttribute("aria-pressed", String(!isCard));
         }
 
         // Toggle Visualization
         function toggleVisualization() {
             const content = document.getElementById("visContent");
+            const toggleBtn = document.getElementById("visToggleBtn");
             const toggleText = document.getElementById("visToggleText");
             const toggleIcon = document.getElementById("visToggleIcon");
+            const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
 
-            if (content.style.display === "none") {
-                content.style.display = "grid";
-                toggleText.innerText = "Sembunyikan";
-                toggleIcon.innerText = "▲";
-            } else {
-                content.style.display = "none";
-                toggleText.innerText = "Tampilkan";
-                toggleIcon.innerText = "▼";
-            }
+            content.style.display = expanded ? "none" : "grid";
+            toggleBtn.setAttribute("aria-expanded", String(!expanded));
+            toggleText.innerText = expanded ? "Tampilkan" : "Sembunyikan";
+            toggleIcon.innerText = expanded ? "▼" : "▲";
         }
 
         // Select Category Pill
@@ -2158,22 +2049,28 @@
 
             // WhatsApp link with prefilled message
             const message = encodeURIComponent(
-                "Halo DiecastHub, saya tertarik ingin membeli Hot Wheels:\n\n*" + 
-                item.name + "*\nSeri: " + item.category + "\nSkala: " + item.scale + 
-                "\nHarga: " + item.priceFormatted + "\n\nApakah unit ini masih ready stock?"
+                "Halo DnT STORE, saya tertarik membeli Hot Wheels:\n\n" +
+                item.name + "\nSeri: " + item.category + "\nSkala: " + item.scale +
+                "\nHarga: " + item.priceFormatted + "\n\nApakah unit ini masih ready?"
             );
             document.getElementById("modalWaBtn").href = "https://wa.me/6281234567890?text=" + message;
 
             const overlay = document.getElementById("detailModalOverlay");
+            lastFocusedElement = document.activeElement;
             overlay.classList.add("open");
             document.body.style.overflow = "hidden";
+            overlay.querySelector(".modal-close-btn").focus();
         }
 
         // Close Modal
         function closeDetailModal() {
             const overlay = document.getElementById("detailModalOverlay");
+            if (!overlay.classList.contains("open")) return;
             overlay.classList.remove("open");
             document.body.style.overflow = "auto";
+            if (lastFocusedElement) {
+                lastFocusedElement.focus();
+            }
         }
 
         function handleBackdropClick(event) {

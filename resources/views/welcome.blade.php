@@ -3,373 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DnT STORE - Pusat Jual Beli Hot Wheels Original & Koleksi Langka</title>
+    <title>DnT STORE - Jual Beli Hot Wheels Original</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #dc2626;
-            --primary-hover: #b91c1c;
-            --dark: #0f172a;
-            --dark-card: #1e293b;
-            --text-main: #334155;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --bg: #0f172a;
+            --ink: #14171c;
+            --ink-soft: #5b6472;
+            --line: #e4e1db;
+            --paper: #faf9f7;
+            --surface: #ffffff;
+            --accent: #d21f2b;
+            --accent-dark: #a4161a;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         }
 
         body {
-            background-color: var(--bg);
-            color: #f8fafc;
+            background: var(--paper);
+            color: var(--ink);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.22) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.15) 0px, transparent 50%);
+            line-height: 1.6;
         }
 
-        /* Navbar */
-        .navbar {
-            padding: 1.25rem 3rem;
+        a[href],
+        button,
+        label {
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-dark);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Header */
+        .site-header {
+            border-top: 4px solid var(--accent);
+            border-bottom: 1px solid var(--line);
+            background: var(--surface);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(15, 23, 42, 0.75);
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+        .wordmark {
             text-decoration: none;
-            color: white;
-        }
-
-        .brand-logo {
-            background: linear-gradient(135deg, #ef4444, #f59e0b);
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            color: var(--ink);
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.45rem;
-            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.45);
+            align-items: baseline;
+            gap: 0.5rem;
         }
 
-        .brand-text h1 {
-            font-size: 1.35rem;
+        .wordmark strong {
+            font-size: 1.3rem;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
 
-        .brand-text span {
-            color: #ef4444;
-        }
-
-        .brand-text small {
-            display: block;
-            font-size: 0.7rem;
-            color: #94a3b8;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: #94a3b8;
-            font-size: 0.95rem;
+        .wordmark span {
+            font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            transition: all 0.2s;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
         }
 
-        .nav-link:hover {
-            color: white;
-        }
-
-        .btn-cta {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-            color: white;
-            text-decoration: none;
-            padding: 0.65rem 1.4rem;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
-            display: inline-flex;
+        .nav {
+            display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .btn-cta:hover {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(239, 68, 68, 0.5);
+        .nav a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .nav a:hover {
+            color: var(--ink);
+            background: #f2efe9;
+        }
+
+        .nav a.is-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .nav a.is-primary:hover {
+            background: var(--accent-dark);
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .shell {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
         }
 
         /* Hero */
         .hero {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 4.5rem 1.5rem 3.5rem;
-            max-width: 950px;
-            margin: 0 auto;
+            padding: 4.5rem 0 3rem;
+            border-bottom: 1px solid var(--line);
         }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #fca5a5;
-            padding: 0.45rem 1.1rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h2 {
-            font-size: 3.35rem;
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            line-height: 1.1;
+            letter-spacing: -1.5px;
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -1px;
-            margin-bottom: 1.5rem;
+            max-width: 18ch;
+            margin-bottom: 1.25rem;
         }
 
-        .hero h2 span {
-            background: linear-gradient(135deg, #f87171, #ef4444, #f59e0b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
         }
 
         .hero p {
-            color: #94a3b8;
-            font-size: 1.15rem;
-            line-height: 1.75;
-            max-width: 720px;
-            margin-bottom: 2.5rem;
+            color: var(--ink-soft);
+            font-size: 1.05rem;
+            max-width: 56ch;
+            margin-bottom: 2rem;
         }
 
         .hero-actions {
             display: flex;
-            gap: 1.25rem;
+            gap: 0.75rem;
             flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 3.5rem;
         }
 
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #e2e8f0;
-            text-decoration: none;
-            padding: 0.65rem 1.4rem;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s;
+        .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 1.25rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid transparent;
         }
 
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border-color: rgba(255, 255, 255, 0.3);
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
         }
 
-        /* Hot Wheels Category Badges */
-        .hw-series-row {
+        .btn-primary:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn-ghost {
+            border-color: var(--line);
+            color: var(--ink);
+            background: var(--surface);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--ink-soft);
+        }
+
+        /* Sections */
+        .section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .series-list {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 3.5rem;
+            gap: 0.5rem;
+            list-style: none;
         }
 
-        .hw-tag {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #cbd5e1;
-            padding: 0.35rem 0.85rem;
-            border-radius: 8px;
-            font-size: 0.8rem;
+        .series-list li {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 6px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.85rem;
             font-weight: 600;
         }
 
-        /* Status Grid */
-        .feature-grid {
+        .facts {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.25rem;
-            width: 100%;
-            text-align: left;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem 3rem;
+            list-style: none;
         }
 
-        .feature-card {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 14px;
-            padding: 1.25rem 1.5rem;
-            backdrop-filter: blur(8px);
-            transition: transform 0.2s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-
-        .feature-card h4 {
+        .fact h3 {
             font-size: 1rem;
             font-weight: 700;
-            color: #f1f5f9;
             margin-bottom: 0.35rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
-        .feature-card p {
-            color: #94a3b8;
-            font-size: 0.85rem;
-            margin: 0;
-            line-height: 1.5;
+        .fact p {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
         }
 
-        /* Footer */
+        .fact h3::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            margin-right: 0.6rem;
+            vertical-align: 0.15em;
+        }
+
         footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+            padding: 1.5rem;
             text-align: center;
-            color: #64748b;
+            color: var(--ink-soft);
             font-size: 0.85rem;
         }
 
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 1rem 1.5rem;
-                flex-direction: column;
-                gap: 1rem;
+        footer a {
+            color: var(--ink);
+        }
+
+        @media (max-width: 720px) {
+            .site-header {
+                position: static;
             }
-            .hero h2 {
-                font-size: 2.35rem;
+
+            .hero {
+                padding-top: 3rem;
+            }
+
+            .nav a {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .facts {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <header class="navbar">
-        <a href="{{ url('/') }}" class="brand">
-            <div class="brand-logo">🔥</div>
-            <div class="brand-text">
-                <h1>DnT <span>STORE</span></h1>
-                <small>Jual Beli Hot Wheels</small>
-            </div>
-        </a>
-        <div class="nav-links">
-            <a href="{{ route('diecast.index') }}" class="nav-link" style="color: #cbd5e1;">Katalog</a>
-            @auth
-                <a href="{{ route('diecast.index') }}" class="btn-cta">
-                    Dashboard {{ auth()->user()->isAdmin() ? 'Admin' : 'Kolektor' }} &rarr;
-                </a>
-            @else
-                <a href="{{ route('login') }}" class="nav-link" style="color: #cbd5e1;">Login</a>
-                <a href="{{ route('diecast.index') }}" class="btn-cta">
-                    Belanja Hot Wheels &rarr;
-                </a>
-            @endauth
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{{ url('/') }}" class="wordmark">
+                <strong>DnT STORE</strong>
+                <span>Hot Wheels</span>
+            </a>
+            <nav class="nav" aria-label="Navigasi utama">
+                <a href="{{ route('diecast.index') }}">Katalog</a>
+                @auth
+                    <a href="{{ route('diecast.index') }}" class="is-primary">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}">Masuk</a>
+                    <a href="{{ route('diecast.index') }}" class="is-primary">Buka katalog</a>
+                @endauth
+            </nav>
         </div>
     </header>
 
-    <!-- Hero Content -->
-    <main class="hero">
-        <div class="hero-badge">
-            🔥 Pusat Jual Beli Hot Wheels Original & Rare
-        </div>
+    <main>
+        <div class="shell">
+            <section class="hero">
+                <h1>Temukan Hot Wheels yang <em>belum ada</em> di rak kamu.</h1>
+                <p>
+                    Katalog DnT STORE berisi model Mainline, JDM, American Muscle, Car Culture,
+                    sampai Super Treasure Hunt. Stok dan harga di halaman katalog mengikuti data toko.
+                </p>
+                <div class="hero-actions">
+                    <a href="{{ route('diecast.index') }}" class="btn btn-primary">Lihat semua diecast</a>
+                    <a href="#seri" class="btn btn-ghost">Seri yang tersedia</a>
+                </div>
+            </section>
 
-        <h2>Jual Beli Hot Wheels <span>DnT STORE</span></h2>
-        
-        <p>
-            Platform jual beli Hot Wheels original terpercaya. Temukan Hot Wheels dengan harga terbaik dan stok real-time.
-        </p>
+            <section class="section" id="seri" aria-labelledby="seri-title">
+                <h2 class="section-title" id="seri-title">Seri yang dijual</h2>
+                <ul class="series-list">
+                    <li>Mainline Regular</li>
+                    <li>Super Treasure Hunt</li>
+                    <li>Car Culture &amp; Premium</li>
+                    <li>JDM Series</li>
+                    <li>American Muscle</li>
+                    <li>Team Transport</li>
+                </ul>
+            </section>
 
-        <!-- Series Tags -->
-        <div class="hw-series-row">
-            <span class="hw-tag">🔥 Mainline Regular</span>
-            <span class="hw-tag">💎 Super Treasure Hunt ($TH)</span>
-            <span class="hw-tag">🏁 Car Culture & Premium</span>
-            <span class="hw-tag">🔰 JDM Series</span>
-            <span class="hw-tag">⚡ American Muscle</span>
-            <span class="hw-tag">🚛 Team Transport</span>
-        </div>
-
-        <div class="hero-actions">
-            <a href="{{ route('diecast.index') }}" class="btn-cta" style="padding: 0.85rem 2rem; font-size: 1.05rem;">
-                🔥 Beli Hot Wheels Sekarang
-            </a>
-            <a href="#keunggulan" class="btn-secondary" style="padding: 0.85rem 1.5rem; font-size: 1.05rem;">
-                ✨ Keunggulan Belanja
-            </a>
-        </div>
-
-        <div class="feature-grid" id="keunggulan">
-            <div class="feature-card">
-                <h4>💯 100% Original Mattel</h4>
-                <p>Jaminan keaslian koleksi blister card (MOC) dan unit loose dari pabrikan resmi.</p>
-            </div>
-            <div class="feature-card">
-                <h4>💎 Edisi Langka & Hunt</h4>
-                <p>Tersedia Hot Wheels langka, casting favorit kolektor, hingga edisi terbatas.</p>
-            </div>
-            <div class="feature-card">
-                <h4>📦 Packing Box & Bubble</h4>
-                <p>Pengiriman aman ke seluruh Indonesia dengan proteksi dus tebal & bubble wrap gratis.</p>
-            </div>
-            <div class="feature-card">
-                <h4>⚡ Stok & Harga Real-Time</h4>
-                <p>Pantau langsung unit yang siap kirim tanpa takut kehabisan item buruan Anda.</p>
-            </div>
+            <section class="section" aria-labelledby="belanja-title">
+                <h2 class="section-title" id="belanja-title">Cara belanja</h2>
+                <ul class="facts">
+                    <li class="fact">
+                        <h3>Produk original Mattel</h3>
+                        <p>Unit koleksi dari pabrikan resmi, bukan replika atau cetakan ulang.</p>
+                    </li>
+                    <li class="fact">
+                        <h3>Stok dan harga terbaru</h3>
+                        <p>Angka stok di katalog berasal dari data toko, bukan perkiraan.</p>
+                    </li>
+                    <li class="fact">
+                        <h3>Packing pengiriman</h3>
+                        <p>Setiap unit dikirim dengan dus tebal dan bubble wrap.</p>
+                    </li>
+                    <li class="fact">
+                        <h3>Pesan langsung</h3>
+                        <p>Buka detail unit di katalog, lalu lanjutkan pesanan lewat WhatsApp.</p>
+                    </li>
+                </ul>
+            </section>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; {{ date('Y') }} <strong>DnT STORE</strong>. Pusat Jual Beli Hot Wheels.</p>
+        <p>&copy; {{ date('Y') }} DnT STORE. <a href="{{ route('diecast.index') }}">Katalog Hot Wheels</a>.</p>
     </footer>
 
 </body>

@@ -3,48 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Pengguna & Admin - DnT STORE</title>
+    <title>Masuk - DnT STORE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #dc2626;
-            --primary-hover: #b91c1c;
-            --primary-light: #fef2f2;
-            --dark: #0f172a;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --bg: #0f172a;
-            --card-bg: #ffffff;
-            --danger: #ef4444;
+            --ink: #14171c;
+            --ink-soft: #5b6472;
+            --line: #e4e1db;
+            --control-line: #7b7f87;
+            --paper: #faf9f7;
+            --surface: #ffffff;
+            --accent: #d21f2b;
+            --accent-dark: #a4161a;
+            --danger: #b42318;
+            --danger-bg: #fef3f2;
+            --danger-line: #fecdca;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text-main);
+            background: var(--paper);
+            color: var(--ink);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            padding: 2rem 1.5rem;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.25) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.18) 0px, transparent 50%);
+            padding: 3rem 1.5rem;
+            line-height: 1.6;
+        }
+
+        a[href],
+        button,
+        label,
+        input {
+            cursor: pointer;
+        }
+
+        input {
+            cursor: text;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-dark);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
 
         .login-wrapper {
             width: 100%;
-            max-width: 440px;
+            max-width: 420px;
         }
 
         .brand-header {
@@ -52,64 +77,48 @@
             margin-bottom: 2rem;
         }
 
-        .brand-logo {
-            background: linear-gradient(135deg, #ef4444, #f59e0b);
-            color: white;
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.75rem;
-            box-shadow: 0 6px 18px rgba(239, 68, 68, 0.45);
-            margin-bottom: 0.85rem;
-        }
-
         .brand-title {
-            color: #ffffff;
             font-size: 1.6rem;
             font-weight: 800;
             letter-spacing: -0.5px;
         }
 
         .brand-title span {
-            color: #ef4444;
+            color: var(--accent);
         }
 
         .brand-subtitle {
-            color: #94a3b8;
+            color: var(--ink-soft);
             font-size: 0.85rem;
             margin-top: 0.25rem;
         }
 
         .login-card {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 2.25rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 2rem;
         }
 
-        .login-card h2 {
-            font-size: 1.35rem;
+        .login-card h1 {
+            font-size: 1.25rem;
             font-weight: 800;
-            color: var(--dark);
             margin-bottom: 0.35rem;
         }
 
         .login-card p.intro {
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            font-size: 0.875rem;
+            color: var(--ink-soft);
             margin-bottom: 1.5rem;
         }
 
         .alert-error {
-            background: #fee2e2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-line);
+            color: var(--danger);
             padding: 0.75rem 1rem;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 0.85rem;
             font-weight: 600;
             margin-bottom: 1.25rem;
@@ -118,126 +127,110 @@
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.45rem;
+            gap: 0.4rem;
             margin-bottom: 1.25rem;
         }
 
         .form-label {
             font-size: 0.85rem;
             font-weight: 700;
-            color: var(--dark);
+            color: var(--ink);
         }
 
         .form-control {
             width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--control-line);
+            border-radius: 8px;
             font-size: 0.95rem;
-            color: var(--dark);
-            outline: none;
-            transition: all 0.2s;
+            color: var(--ink);
+            background: var(--surface);
         }
 
         .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(210, 31, 43, 0.12);
         }
 
         .form-check {
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            min-height: 44px;
             margin-bottom: 1.5rem;
             font-size: 0.85rem;
-            color: var(--text-muted);
+            color: var(--ink-soft);
         }
 
         .btn-submit {
             width: 100%;
-            padding: 0.85rem;
+            min-height: 44px;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 0.95rem;
-            font-weight: 800;
+            font-weight: 700;
             color: #ffffff;
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+            background: var(--accent);
         }
 
         .btn-submit:hover {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            transform: translateY(-1px);
+            background: var(--accent-dark);
         }
 
-        /* Demo Credentials Box */
         .demo-box {
             margin-top: 1.75rem;
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 12px;
-            padding: 1rem;
+            border-top: 1px solid var(--line);
+            padding-top: 1.25rem;
         }
 
         .demo-box-title {
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ink-soft);
             margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
         }
 
         .demo-user-item {
-            background: #ffffff;
-            border: 1px solid var(--border);
+            width: 100%;
+            min-height: 44px;
+            text-align: left;
+            font: inherit;
+            background: var(--surface);
+            border: 1px solid var(--control-line);
             border-radius: 8px;
             padding: 0.55rem 0.75rem;
             margin-bottom: 0.45rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            cursor: pointer;
-            transition: all 0.15s;
+            gap: 0.5rem;
+            color: var(--ink);
         }
 
         .demo-user-item:hover {
-            border-color: var(--primary);
-            background: #fef2f2;
+            border-color: var(--accent);
+            background: #fdf5f5;
         }
 
         .demo-user-info strong {
             display: block;
             font-size: 0.8rem;
-            color: var(--dark);
         }
 
         .demo-user-info span {
             font-size: 0.75rem;
-            color: var(--text-muted);
+            color: var(--ink-soft);
             font-family: 'JetBrains Mono', monospace;
         }
 
         .demo-user-badge {
+            flex-shrink: 0;
             font-size: 0.7rem;
-            font-weight: 800;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-        }
-
-        .badge-admin {
-            background: #fef3c7;
-            color: #b45309;
-        }
-
-        .badge-user {
-            background: #e0f2fe;
-            color: #0369a1;
+            font-weight: 700;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
         }
 
         .back-link {
@@ -246,15 +239,14 @@
         }
 
         .back-link a {
-            color: #94a3b8;
+            color: var(--ink-soft);
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
-            transition: color 0.2s;
         }
 
         .back-link a:hover {
-            color: #ffffff;
+            color: var(--ink);
         }
     </style>
 </head>
@@ -262,23 +254,22 @@
 
     <div class="login-wrapper">
         <div class="brand-header">
-            <div class="brand-logo">🔥</div>
-            <h1 class="brand-title">DnT <span>STORE</span></h1>
-            <p class="brand-subtitle">Pusat Jual Beli Hot Wheels Original & Komunitas Kolektor</p>
+            <p class="brand-title">DnT <span>STORE</span></p>
+            <p class="brand-subtitle">Jual beli Hot Wheels original</p>
         </div>
 
         <div class="login-card">
-            <h2>Masuk ke Akun</h2>
-            <p class="intro">Silakan masuk untuk mengakses fitur sesuai hak akses Anda.</p>
+            <h1>Masuk ke akun</h1>
+            <p class="intro">Masuk untuk mengakses fitur sesuai hak akses akun.</p>
 
             @if (session('error'))
-                <div class="alert-error">
+                <div class="alert-error" role="alert">
                     {{ session('error') }}
                 </div>
             @endif
 
             @if ($errors->any())
-                <div class="alert-error">
+                <div class="alert-error" role="alert">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -287,12 +278,13 @@
                 @csrf
 
                 <div class="form-group">
-                    <label for="emailInput" class="form-label">Alamat Email</label>
+                    <label for="emailInput" class="form-label">Alamat email</label>
                     <input type="email"
                            id="emailInput"
                            name="email"
                            class="form-control"
                            placeholder="nama@email.com"
+                           autocomplete="email"
                            value="{{ old('email') }}"
                            required
                            autofocus>
@@ -304,7 +296,8 @@
                            id="passwordInput"
                            name="password"
                            class="form-control"
-                           placeholder="••••••••"
+                           placeholder="Password akun"
+                           autocomplete="current-password"
                            required>
                 </div>
 
@@ -314,37 +307,37 @@
                 </div>
 
                 <button type="submit" class="btn-submit">
-                    Masuk Sekarang &rarr;
+                    Masuk
                 </button>
             </form>
 
-            <!-- Akun Demo untuk Pengujian Dosen / Penilai Tugas -->
-            <div class="demo-box">
-                <div class="demo-box-title">
-                    <span>💡</span>
-                    <span>Klik Akun Demo di Bawah untuk Isi Cepat:</span>
-                </div>
+            @if (app()->environment('local'))
+                <!-- Akun demo hanya untuk pengujian lokal -->
+                <div class="demo-box">
+                    <p class="demo-box-title" id="demo-title">Akun demo, klik untuk mengisi form</p>
+                    <div role="group" aria-labelledby="demo-title">
+                        <button type="button" class="demo-user-item" onclick="fillCredentials('admin@diecasthub.test', 'password123')">
+                            <span class="demo-user-info">
+                                <strong>Admin toko</strong>
+                                <span>admin@diecasthub.test / password123</span>
+                            </span>
+                            <span class="demo-user-badge">Admin</span>
+                        </button>
 
-                <div class="demo-user-item" onclick="fillCredentials('admin@diecasthub.test', 'password123')">
-                    <div class="demo-user-info">
-                        <strong>Admin DiecastHub (Akses CRUD Lengkap)</strong>
-                        <span>admin@diecasthub.test • pass: password123</span>
+                        <button type="button" class="demo-user-item" onclick="fillCredentials('user@diecasthub.test', 'password123')">
+                            <span class="demo-user-info">
+                                <strong>Pengguna biasa</strong>
+                                <span>user@diecasthub.test / password123</span>
+                            </span>
+                            <span class="demo-user-badge">User</span>
+                        </button>
                     </div>
-                    <span class="demo-user-badge badge-admin">Admin</span>
                 </div>
-
-                <div class="demo-user-item" onclick="fillCredentials('user@diecasthub.test', 'password123')">
-                    <div class="demo-user-info">
-                        <strong>Pengguna Biasa (Kolektor / Pelanggan)</strong>
-                        <span>user@diecasthub.test • pass: password123</span>
-                    </div>
-                    <span class="demo-user-badge badge-user">User</span>
-                </div>
-            </div>
+            @endif
         </div>
 
         <div class="back-link">
-            <a href="{{ route('diecast.index') }}">&larr; Kembali ke Katalog Hot Wheels</a>
+            <a href="{{ route('diecast.index') }}">Kembali ke katalog Hot Wheels</a>
         </div>
     </div>
 
@@ -352,6 +345,7 @@
         function fillCredentials(email, password) {
             document.getElementById('emailInput').value = email;
             document.getElementById('passwordInput').value = password;
+            document.getElementById('passwordInput').focus();
         }
     </script>
 </body>

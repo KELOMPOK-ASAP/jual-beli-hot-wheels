@@ -129,7 +129,7 @@ class DiecastTest extends TestCase
         $response = $this->actingAs($admin)->get('/diecast/create');
 
         $response->assertStatus(200);
-        $response->assertSee('Tambah Diecast Hot Wheels');
+        $response->assertSee('Tambah diecast Hot Wheels');
     }
 
     public function test_admin_can_store_new_diecast(): void
@@ -265,7 +265,7 @@ class DiecastTest extends TestCase
         // 1. Render login page
         $loginPage = $this->get('/login');
         $loginPage->assertStatus(200);
-        $loginPage->assertSee('Masuk ke Akun');
+        $loginPage->assertSee('Masuk ke akun');
 
         // 2. Login submit
         $loginSubmit = $this->post('/login', [
